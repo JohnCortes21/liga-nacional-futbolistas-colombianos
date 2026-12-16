@@ -54,20 +54,15 @@ a { color: inherit; text-decoration: none; }
 }
 .brand { display: inline-flex; align-items: center; gap: 11px; }
 .brand-mark {
-  position: relative;
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid rgba(41,242,255,.55);
+  display: block;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(41,242,255,.4);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(41,242,255,.16), transparent 62%);
+  background: var(--void);
+  object-fit: cover;
   box-shadow: 0 0 22px rgba(41,242,255,.15), inset 0 0 12px rgba(255,63,212,.09);
 }
-.brand-mark::before, .brand-mark::after, .brand-mark i { position: absolute; content: ""; background: var(--cyan); }
-.brand-mark::before { width: 21px; height: 2px; transform: rotate(45deg); box-shadow: 0 0 8px var(--cyan); }
-.brand-mark::after { width: 2px; height: 21px; transform: rotate(45deg); box-shadow: 0 0 8px var(--cyan); }
-.brand-mark i { width: 9px; height: 9px; border: 2px solid var(--pink); border-radius: 50%; background: var(--void); box-shadow: 0 0 10px var(--pink); }
 .brand > span:last-child { display: grid; }
 .brand strong { font-size: 17px; letter-spacing: -.04em; }
 .brand small { margin-top: 3px; color: var(--muted); font-family: var(--mono); font-size: 7px; letter-spacing: .08em; text-transform: uppercase; }
