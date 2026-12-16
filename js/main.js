@@ -44,3 +44,8 @@ if (heroVisual && window.matchMedia('(pointer: fine)').matches) {
     heroVisual.style.transform = '';
   });
 }
+
+const heroVideo = document.querySelector('.hero-video');
+if (heroVideo) {
+  heroVideo.autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
