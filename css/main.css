@@ -85,7 +85,6 @@ nav a:hover { color: var(--cyan); text-shadow: 0 0 14px rgba(41,242,255,.5); }
 
 .hero {
   display: grid;
-  min-height: 650px;
   grid-template-columns: 1.08fr .92fr;
   gap: 44px;
   width: min(var(--wrap), calc(100% - 64px));
@@ -281,7 +280,8 @@ footer > p, footer > span { color: #7f91a5; font-family: var(--mono); font-size:
 @media (max-width: 900px) {
   .topbar { padding-inline: 24px; }
   nav { gap: 16px; }
-  .hero { min-height: 570px; width: calc(100% - 48px); }
+  .hero { width: calc(100% - 48px); }
+  .hero-copy { padding: 0; }
   .hero h1 { font-size: clamp(54px, 9vw, 78px); }
   .hero-visual { min-height: 440px; }
   .section { width: calc(100% - 48px); }
@@ -295,7 +295,7 @@ footer > p, footer > span { color: #7f91a5; font-family: var(--mono); font-size:
   nav.is-open { display: flex; }
   nav a { padding: 13px 0; border-bottom: 1px solid var(--line); }
   .nav-action { justify-content: space-between; margin-top: 10px; }
-  .hero { min-height: 0; grid-template-columns: 1fr; width: calc(100% - 40px); padding-block: 44px; }
+  .hero { min-height: 0; grid-template-columns: 1fr; width: calc(100% - 40px); padding-block: 44px 16px; }
   .hero-copy { padding: 0; }
   .hero h1 { font-size: clamp(48px, 15vw, 68px); }
   .lede { font-size: 13px; }
