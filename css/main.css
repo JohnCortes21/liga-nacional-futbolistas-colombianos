@@ -248,7 +248,7 @@ nav a:hover { color: var(--cyan); text-shadow: 0 0 14px rgba(41,242,255,.5); }
 .player-silhouette-three {
   background:
     linear-gradient(rgba(5,7,13,.08), rgba(5,7,13,.08)),
-    url("../assets/img/_732aab11.jpg?v=7") center / contain no-repeat;
+    url("../assets/img/732aab11.jpg?v=9") center / contain no-repeat;
   filter: drop-shadow(10px 10px 16px rgba(199,255,60,.12));
 }
 .player-grid h3 { margin: 0 0 8px; font-size: 19px; }
