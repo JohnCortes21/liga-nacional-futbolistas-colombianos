@@ -270,7 +270,10 @@ nav a:hover { color: var(--cyan); text-shadow: 0 0 14px rgba(41,242,255,.5); }
 .contact-card a { display: flex; min-height: 48px; align-items: center; justify-content: space-between; margin-top: 18px; border: 1px dashed rgba(41,242,255,.35); padding: 0 13px; color: #dceadb; font-size: 9px; }
 .contact-card a b { color: var(--acid); }
 footer { display: flex; min-height: 105px; align-items: center; justify-content: space-between; padding: 0 max(32px, calc((100% - var(--wrap)) / 2)); border-top: 1px solid var(--line); background: #04060b; color: #dfe8df; }
-footer > p, footer > span { color: #bcc9d8; font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
+footer > span { color: #bcc9d8; font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
+.creator-credit { display: inline-flex; min-width: 56px; min-height: 56px; align-items: center; justify-content: center; border-radius: 6px; }
+.creator-credit img { display: block; width: 56px; height: 56px; object-fit: contain; }
+.creator-credit:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
 
 .whatsapp-float {
   isolation: isolate;
@@ -442,8 +445,7 @@ footer > p, footer > span { color: #bcc9d8; font-family: var(--mono); font-size:
   .player-silhouette { height: 150px; }
   .alliances, .contact { grid-template-columns: 1fr; gap: 34px; padding-inline: 20px; }
   .partner-list { grid-template-columns: 1fr 1fr; }
-  footer { min-height: 120px; flex-wrap: wrap; gap: 12px; padding-inline: 20px; }
-  footer > p { flex-basis: 100%; order: 3; }
+  footer { min-height: 120px; flex-wrap: wrap; gap: 12px; padding: 18px 20px; }
   .whatsapp-float { right: 14px; bottom: 14px; width: 54px; height: 54px; }
   .whatsapp-float svg { width: 34px; height: 34px; }
 }
