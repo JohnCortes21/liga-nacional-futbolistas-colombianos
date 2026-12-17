@@ -273,6 +273,7 @@ footer { display: flex; min-height: 105px; align-items: center; justify-content:
 footer > p, footer > span { color: #bcc9d8; font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
 
 .whatsapp-float {
+  isolation: isolate;
   position: fixed;
   z-index: 40;
   right: 22px;
@@ -291,7 +292,26 @@ footer > p, footer > span { color: #bcc9d8; font-family: var(--mono); font-size:
   box-shadow: 0 10px 30px rgba(0, 0, 0, .38), 0 0 18px rgba(37, 211, 102, .24);
   font-size: 14px;
   font-weight: 800;
-  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+  transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+  animation: whatsapp-pulse 2.8s ease-in-out infinite;
+}
+.whatsapp-float::before,
+.whatsapp-float::after {
+  position: absolute;
+  z-index: -1;
+  inset: -5px;
+  border: 1px solid rgba(37, 211, 102, .75);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+.whatsapp-float::before {
+  animation: whatsapp-ring 2.8s ease-out infinite;
+}
+.whatsapp-float::after {
+  inset: -10px;
+  border-color: rgba(41, 242, 255, .45);
+  animation: whatsapp-ring 2.8s ease-out 1.4s infinite;
 }
 .whatsapp-float span { display: none; }
 .whatsapp-float svg {
@@ -305,6 +325,7 @@ footer > p, footer > span { color: #bcc9d8; font-family: var(--mono); font-size:
   transform: translateY(-3px);
   background: #2ee576;
   box-shadow: 0 13px 34px rgba(0, 0, 0, .44), 0 0 22px rgba(37, 211, 102, .38);
+  animation-play-state: paused;
 }
 .whatsapp-float:focus-visible {
   outline: 3px solid #fff;
@@ -356,6 +377,14 @@ footer > p, footer > span { color: #bcc9d8; font-family: var(--mono); font-size:
 @keyframes ticker-glow {
   from { text-shadow: none; }
   to { text-shadow: 0 0 10px rgba(5,7,13,.32); }
+}
+@keyframes whatsapp-pulse {
+  0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, .38), 0 0 14px rgba(37, 211, 102, .25); }
+  50% { box-shadow: 0 10px 32px rgba(0, 0, 0, .42), 0 0 26px rgba(37, 211, 102, .55), 0 0 38px rgba(41, 242, 255, .16); }
+}
+@keyframes whatsapp-ring {
+  0% { opacity: .7; transform: scale(.88); }
+  75%, 100% { opacity: 0; transform: scale(1.38); }
 }
 
 @media (prefers-reduced-motion: reduce) {
