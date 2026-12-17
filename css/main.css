@@ -307,12 +307,41 @@ nav a:hover { color: var(--cyan); text-shadow: 0 0 14px rgba(41,242,255,.5); }
   line-height: 1.15;
 }
 .match-team img {
+  position: absolute;
+  z-index: 1;
   display: block;
+  inset: 0;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,.28));
+}
+.match-team-logo {
+  position: relative;
+  display: grid;
   width: 36px;
   height: 36px;
   margin: 0 auto 6px;
-  object-fit: contain;
-  filter: drop-shadow(0 5px 8px rgba(0,0,0,.28));
+  place-items: center;
+  border: 1px solid rgba(41,242,255,.22);
+  border-radius: 50%;
+  color: var(--cyan);
+  background: radial-gradient(circle, rgba(41,242,255,.12), rgba(5,7,13,.9));
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 900;
+}
+.match-team-logo img {
+  opacity: 0;
+}
+.match-team-logo.has-image {
+  border-color: transparent;
+  color: transparent;
+  background: transparent;
+}
+.match-team-logo.has-image img {
+  opacity: 1;
 }
 .match-team span {
   display: block;

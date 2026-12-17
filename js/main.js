@@ -74,12 +74,24 @@ function makeTeam(teamData) {
   const team = document.createElement('div');
   team.className = 'match-team';
 
-  if (teamData?.logo) {
+  const logoUrl = teamData?.logo
+    || teamData?.logos?.find((logo) => logo.rel?.includes('default'))?.href
+    || teamData?.logos?.[0]?.href;
+
+  if (logoUrl) {
+    const logoWrap = document.createElement('span');
+    logoWrap.className = 'match-team-logo';
+    logoWrap.textContent = (teamData?.abbreviation || teamData?.displayName || '?').slice(0, 3);
+
     const logo = document.createElement('img');
-    logo.src = teamData.logo;
+    logo.src = logoUrl;
     logo.alt = '';
     logo.loading = 'lazy';
-    team.appendChild(logo);
+    logo.decoding = 'async';
+    logo.addEventListener('load', () => logoWrap.classList.add('has-image'));
+    logo.addEventListener('error', () => logoWrap.classList.remove('has-image'));
+    logoWrap.appendChild(logo);
+    team.appendChild(logoWrap);
   }
 
   const name = document.createElement('span');
