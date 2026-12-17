@@ -275,13 +275,15 @@ footer > p, footer > span { color: #bcc9d8; font-family: var(--mono); font-size:
 .whatsapp-float {
   position: fixed;
   z-index: 40;
+  right: 22px;
   bottom: 22px;
-  left: 22px;
   display: inline-flex;
-  min-height: 54px;
+  width: 58px;
+  height: 58px;
   align-items: center;
-  gap: 9px;
-  padding: 9px 15px 9px 9px;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
   border: 2px solid #fff;
   border-radius: 999px;
   color: #07140e;
@@ -291,9 +293,10 @@ footer > p, footer > span { color: #bcc9d8; font-family: var(--mono); font-size:
   font-weight: 800;
   transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
 }
+.whatsapp-float span { display: none; }
 .whatsapp-float svg {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   fill: #fff;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25));
 }
@@ -412,6 +415,6 @@ footer > p, footer > span { color: #bcc9d8; font-family: var(--mono); font-size:
   .partner-list { grid-template-columns: 1fr 1fr; }
   footer { min-height: 120px; flex-wrap: wrap; gap: 12px; padding-inline: 20px; }
   footer > p { flex-basis: 100%; order: 3; }
-  .whatsapp-float { bottom: 14px; left: 14px; min-height: 50px; padding-right: 12px; }
-  .whatsapp-float svg { width: 32px; height: 32px; }
+  .whatsapp-float { right: 14px; bottom: 14px; width: 54px; height: 54px; }
+  .whatsapp-float svg { width: 34px; height: 34px; }
 }
